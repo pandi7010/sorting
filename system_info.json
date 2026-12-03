@@ -1,8 +1,8 @@
 {
-    "dealer_name": "LAMBTON",
+    "dealer_name": "TCM Vision",
     "machine_sn": "NWT-2026-V1",
-    "logo_path": "C:/Users/User/Pictures/logo.png",
-    "bg_path": "C:/Users/User/Pictures/bg2.png",
+    "logo_path": "tcm_logo.png",
+    "bg_path": "tcm_background.png",
     "last_run_date": "2000-01-01",
     "enable_pressure_alarm": false
 }

@@ -2,6 +2,12 @@
 
 ---
 
+## 3 Dec 2026 - Branding: Lambton -> TCM Vision
+- New files (old Lambton files kept, not deleted): `tcm_logo.png` (header logo, white panel), `tcm_background.png` (bg2.png with LAMBTON/Kunstwerk removed by inpainting + TCM Vision logo on a white panel; 'AI-Deep Learning' kept), `tcm_logo_transparent.png` (spare).
+- `LOGO_PATH`/`BG_PATH` prefer the TCM files; new `_brand_path()` resolves relative system_info.json paths against the program folder and falls back to the default if a file is missing; header logo box 300x70, aspect ratio kept (was 150x80 stretched).
+- `system_info.json`: logo/bg -> tcm files, dealer 'TCM Vision'; factory defaults the same; BUILD_STANDALONE_EXE_v2.bat adds both images.
+- Not changed: About dialog text 'LAMTON Kunstwerk AI Sorting System' + contact details (awaiting user's decision). No change to camera/ejection code. Needs a look on the real screen.
+
 ## 19 Nov 2026 - follow mode: wire = continuous blast, particle = DELAY + DWELL (user's requirement)
 
 - Switch `follow_hold_long_objects` (ON, user's requirement) inside follow mode: a defect that reaches the LAST

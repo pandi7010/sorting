@@ -666,8 +666,8 @@ class FactorySetupDialog(QDialog):
         self.sys_data = {
             "dealer_name": "TCM Photoelectrics",
             "machine_sn": "NWT-2026-V1",
-            "logo_path": "logo.png",
-            "bg_path": "background.jpg",
+            "logo_path": "tcm_logo.png",
+            "bg_path": "tcm_background.png",
             "last_run_date": "2000-01-01"
         }
         self.load_data()
@@ -1332,8 +1332,24 @@ _OLD_IMG_DIR = r"C:\Program Files (x86)\MindVision\Demo\Python\python_demo\lambt
 def _first_existing(*paths):
     return next((q for q in paths if os.path.exists(q)), paths[-1])
 
-LOGO_PATH = _first_existing(os.path.join(_OLD_IMG_DIR, "logo.png"), os.path.join(_APP_DIR, "logo.png"))
-BG_PATH = _first_existing(os.path.join(_OLD_IMG_DIR, "background.jpg"), os.path.join(_APP_DIR, "background.jpg"))
+# Branding (TCM Vision, 3 Dec 2026): tcm_logo.png / tcm_background.png in this program folder come first;
+# the old Lambton files are kept and only used if the TCM files are missing.
+LOGO_PATH = _first_existing(os.path.join(_APP_DIR, "tcm_logo.png"),
+                            os.path.join(_OLD_IMG_DIR, "logo.png"), os.path.join(_APP_DIR, "logo.png"))
+BG_PATH = _first_existing(os.path.join(_APP_DIR, "tcm_background.png"),
+                          os.path.join(_OLD_IMG_DIR, "background.jpg"), os.path.join(_APP_DIR, "background.jpg"))
+
+
+def _brand_path(p, default):
+    """Resolve a logo/background path from system_info.json: relative = program folder; missing = default."""
+    try:
+        if p:
+            q = p if os.path.isabs(p) else os.path.join(_APP_DIR, p)
+            if os.path.exists(q):
+                return q
+    except Exception:
+        pass
+    return default
 # Icons (power button, toggles): ..\lambton as before, else assets\ in this program folder
 ASSET_DIR = os.path.dirname(os.path.abspath(_first_existing(
     os.path.join(_APP_DIR, "..", "lambton", "power_button.svg"),
@@ -14182,9 +14198,10 @@ class MainDashboard(QMainWindow):
         layout.setContentsMargins(20, 0, 20, 0)
 
         self.logo_label = QLabel()
-        self.logo_label.setFixedSize(150, 80)
-        self.logo_label.setScaledContents(True)
-        layout.addWidget(self.logo_label, 0, Qt.AlignLeft)
+        self.logo_label.setFixedSize(300, 70)   # wide logo (TCM Vision ~5:1); was 150x80 stretched
+        self.logo_label.setScaledContents(False)
+        self.logo_label.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
+        layout.addWidget(self.logo_label, 0, Qt.AlignLeft | Qt.AlignVCenter)
         
         # Load local override branding (if any)
         self.update_branding()
@@ -15709,8 +15726,8 @@ class MainDashboard(QMainWindow):
              try:
                  with open(SYS_INFO_FILE, 'r') as f:
                      sys_data = json.load(f)
-                 logo_path = sys_data.get("logo_path", LOGO_PATH)
-                 bg_path = sys_data.get("bg_path", BG_PATH)
+                 logo_path = _brand_path(sys_data.get("logo_path"), LOGO_PATH)
+                 bg_path = _brand_path(sys_data.get("bg_path"), BG_PATH)
              except Exception:
                  pass
                  
@@ -15730,7 +15747,8 @@ class MainDashboard(QMainWindow):
         if hasattr(self, 'logo_label') and os.path.exists(logo_path):
              pix_logo = QPixmap(logo_path)
              if not pix_logo.isNull():
-                 self.logo_label.setPixmap(pix_logo)
+                 self.logo_label.setPixmap(pix_logo.scaled(
+                     self.logo_label.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation))
 
     def resizeEvent(self, event):
         super().resizeEvent(event)

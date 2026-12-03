@@ -29,6 +29,8 @@ python -m PyInstaller --noconfirm --onedir --windowed ^
     --add-data "app_icon.ico;." ^
     --add-data "app_icon.png;." ^
     --add-data "logo.png;." ^
+    --add-data "tcm_logo.png;." ^
+    --add-data "tcm_background.png;." ^
     --add-data "hsv.png;." ^
     --add-data "background.png;." ^
     --add-data "bg2.png;." ^
